@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>珍定一生 | 张珍珍 & 吴定奎</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D8A7B1', // 浪漫粉色
+                        secondary: '#A67278', // 深粉色
+                        accent: '#F8EDE3', // 奶油色
+                        gold: '#D4AF37', // 金色
+                        dark: '#4A4A4A', // 深灰色
+                    },
+                    fontFamily: {
+                        love: ['Dancing Script', 'cursive', 'sans-serif'],
+                        main: ['Montserrat', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .text-shadow-gold {
+                text-shadow: 0 0 5px rgba(212, 175, 55, 0.7);
+            }
+            .heart-beat {
+                animation: heartbeat 1.5s ease-in-out infinite;
+            }
+            .float {
+                animation: float 6s ease-in-out infinite;
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* 导入字体 */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap');
+    </style>
+</head>
+<body class="font-main bg-accent text-dark overflow-x-hidden">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl md:text-3xl font-love font-bold text-white text-shadow-gold">珍定一生</a>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#story" class="text-white hover:text-gold transition-colors duration-300">我们的故事</a>
+                <a href="#moments" class="text-white hover:text-gold transition-colors duration-300">美好瞬间</a>
+                <a href="#promise" class="text-white hover:text-gold transition-colors duration-300">爱的承诺</a>
+                <a href="#gallery" class="text-white hover:text-gold transition-colors duration-300">回忆画廊</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-white text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white/90 bg-blur absolute w-full">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#story" class="text-dark hover:text-primary py-2 border-b border-gray-100">我们的故事</a>
+                <a href="#moments" class="text-dark hover:text-primary py-2 border-b border-gray-100">美好瞬间</a>
+                <a href="#promise" class="text-dark hover:text-primary py-2 border-b border-gray-100">爱的承诺</a>
+                <a href="#gallery" class="text-dark hover:text-primary py-2">回忆画廊</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- 背景图 -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://picsum.photos/id/1058/1920/1080" alt="浪漫风景" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/40"></div>
+        </div>
+        
+        <!-- 中央内容 -->
+        <div class="container mx-auto px-4 z-10 text-center">
+            <div class="relative inline-block">
+                <!-- 装饰爱心 -->
+                <div class="absolute -top-16 -left-16 text-primary/30 heart-beat hidden md:block">
+                    <i class="fa fa-heart text-6xl"></i>
+                </div>
+                <div class="absolute -bottom-10 -right-10 text-primary/30 heart-beat hidden md:block" style="animation-delay: 0.5s">
+                    <i class="fa fa-heart text-5xl"></i>
+                </div>
+                
+                <!-- 标题 -->
+                <h1 class="font-love text-[clamp(2.5rem,8vw,5rem)] font-bold text-white mb-4 text-shadow-gold">
+                    张珍珍 & 吴定奎
+                </h1>
+                <p class="text-[clamp(1rem,3vw,1.5rem)] text-white/90 mb-8 max-w-2xl mx-auto">
+                    从遇见你的那一刻起，我就知道，你是我要找的那个人
+                </p>
+                
+                <!-- 日期 -->
+                <div class="flex justify-center items-center space-x-3 text-white/90 mb-10">
+                    <i class="fa fa-calendar"></i>
+                    <span>我们的爱情故事，正在继续...</span>
+                </div>
+                
+                <!-- 向下滚动按钮 -->
+                <a href="#story" class="inline-block text-white animate-bounce">
+                    <i class="fa fa-angle-down text-3xl"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 我们的故事 -->
+    <section id="story" class="py-20 relative overflow-hidden">
+        <!-- 背景装饰 -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full -mr-32 -mt-32"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-secondary/10 rounded-full -ml-48 -mb-48"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-love text-[clamp(2rem,5vw,3.5rem)] text-dark mb-4">我们的故事</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="max-w-2xl mx-auto text-gray-600">
+                    每一段爱情都是独一无二的旅程，从相遇到相知，从相爱到相守
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="p-8 md:p-12">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="md:w-1/3">
+                            <div class="relative">
+                                <div class="absolute -inset-2 bg-gradient-to-r from-primary to-secondary rounded-lg blur opacity-30"></div>
+                                <img src="https://picsum.photos/id/1062/600/800" alt="浪漫时刻" class="relative rounded-lg w-full h-auto object-cover shadow-lg">
+                            </div>
+                        </div>
+                        
+                        <div class="md:w-2/3">
+                            <h3 class="font-love text-2xl md:text-3xl text-secondary mb-4">遇见你的幸运</h3>
+                            <p class="text-gray-700 mb-4 leading-relaxed">
+                                世界那么大，人那么多，偏偏我们相遇了。那一天，阳光正好，微风不燥，你的笑容像一道光，照亮了我的世界。
+                            </p>
+                            <p class="text-gray-700 mb-4 leading-relaxed">
+                                从陌生到熟悉，从朋友到恋人，每一步都充满了惊喜与期待。我们分享生活的点滴，分担彼此的忧愁，一起规划属于我们的未来。
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                爱情不是轰轰烈烈的誓言，而是平平淡淡的陪伴。谢谢你，珍珍；谢谢你，定奎，让我们成为了更好的彼此。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 宝色殿堂 -->
+    <section class="py-20 bg-gradient-to-b from-white to-accent relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-love text-[clamp(2rem,5vw,3.5rem)] text-dark mb-4">宝色殿堂</h2>
+                <div class="w-24 h-1 bg-gold mx-auto mb-6"></div>
+                <p class="max-w-2xl mx-auto text-gray-600">
+                    我们的爱情殿堂，闪耀着珍贵的光芒
+                </p>
+            </div>
+            
+            <div class="relative max-w-6xl mx-auto rounded-3xl overflow-hidden shadow-2xl">
+                <!-- 殿堂背景 -->
+                <div class="aspect-[16/9] relative">
+                    <img src="https://picsum.photos/id/1031/1920/1080" alt="华丽殿堂" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent"></div>
+                    
+                    <!-- 文字叠加 -->
+                    <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12 text-white">
+                        <h3 class="font-love text-3xl md:text-4xl mb-4 text-gold text-shadow-gold">永恒的承诺</h3>
+                        <p class="max-w-2xl text-white/90 mb-6">
+                            在这座爱的殿堂里，我们许下彼此的诺言，无论顺境或逆境，无论富裕或贫穷，无论健康或疾病，都将彼此珍惜，相伴一生。
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-heart text-primary heart-beat"></i>
+                                <span>不离不弃</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-diamond text-gold"></i>
+                                <span>珍爱彼此</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-handshake-o text-white"></i>
+                                <span>携手同行</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 美好瞬间 -->
+    <section id="moments" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-love text-[clamp(2rem,5vw,3.5rem)] text-dark mb-4">美好瞬间</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="max-w-2xl mx-auto text-gray-600">
+                    生活中的点点滴滴，汇聚成我们爱情的长河
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 瞬间卡片 1 -->
+                <div class="bg-accent rounded-xl overflow-hidden shadow-lg transition-transform duration-300 hover:-translate-y-2 group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://picsum.photos/id/1068/600/400" alt="第一次约会" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-love text-2xl text-secondary mb-2">第一次约会</h3>
+                        <p class="text-gray-600 text-sm">
+                            紧张又期待的第一次见面，阳光透过树叶洒在你的脸上，那画面，我永远不会忘记。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 瞬间卡片 2 -->
+                <div class="bg-accent rounded-xl overflow-hidden shadow-lg transition-transform duration-300 hover:-translate-y-2 group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://picsum.photos/id/1056/600/400" alt="一起旅行" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-love text-2xl text-secondary mb-2">一起旅行</h3>
+                        <p class="text-gray-600 text-sm">
+                            看过的风景因为有你而更加美丽，旅途中的点点滴滴都成为了我们珍贵的回忆。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 瞬间卡片 3 -->
+                <div class="bg-accent rounded-xl overflow-hidden shadow-lg transition-transform duration-300 hover:-translate-y-2 group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://picsum.photos/id/1074/600/400" alt="雨中漫步" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-love text-2xl text-secondary mb-2">雨中漫步</h3>
+                        <p class="text-gray-600 text-sm">
+                            即使下雨也挡不住我们的好心情，共撑一把伞，仿佛拥有了整个世界。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 爱的承诺 -->
+    <section id="promise" class="py-20 bg-gradient-to-r from-primary/10 to-secondary/10 relative">
+        <!-- 装饰爱心 -->
+        <div class="absolute top-20 left-10 text-primary/20 heart-beat hidden md:block">
+            <i class="fa fa-heart text-5xl"></i>
+        </div>
+        <div class="absolute bottom-20 right-10 text-secondary/20 heart-beat hidden md:block" style="animation-delay: 0.8s">
+            <i class="fa fa-heart text-6xl"></i>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-love text-[clamp(2rem,5vw,3.5rem)] text-dark mb-4">爱的承诺</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="max-w-2xl mx-auto text-gray-600">
+                    无论未来如何，我们都将坚守这份承诺
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 relative">
+                    <!-- 装饰角落 -->
+                    <div class="absolute top-6 left-6 text-gold/30">
+                        <i class="fa fa-heart"></i>
+                    </div>
+                    <div class="absolute top-6 right-6 text-gold/30">
+                        <i class="fa fa-heart"></i>
+                    </div>
+                    <div class="absolute bottom-6 left-6 text-gold/30">
+                        <i class="fa fa-heart"></i>
+                    </div>
+                    <div class="absolute bottom-6 right-6 text-gold/30">
+                        <i class="fa fa-heart"></i>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="md:w-1/2 text-center md:text-right">
+                            <h3 class="font-love text-2xl text-secondary mb-4">珍珍的承诺</h3>
+                            <p class="text-gray-700 italic leading-relaxed">
+                                "定奎，遇见你是我生命中最美好的事。我承诺，无论顺境逆境，都会陪伴在你身边，支持你，爱护你，与你一起创造属于我们的幸福。"
+                            </p>
+                        </div>
+                        
+                        <div class="hidden md:block w-px h-32 bg-primary/30"></div>
+                        
+                        <div class="md:w-1/2 text-center md:text-left">
+                            <h3 class="font-love text-2xl text-secondary mb-4">定奎的承诺</h3>
+                            <p class="text-gray-700 italic leading-relaxed">
+                                "珍珍，你是我生命中的阳光。我承诺，会用一生的时间去珍惜你，保护你，让你永远幸福快乐，做你最坚实的依靠。"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 回忆画廊 -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-love text-[clamp(2rem,5vw,3.5rem)] text-dark mb-4">回忆画廊</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="max-w-2xl mx-auto text-gray-600">
+                    每一张照片，都是我们爱情的见证
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="aspect-square overflow-hidden rounded-lg group">
+                    <img src="https://picsum.photos/id/1011/600/600" alt="回忆照片1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg group">
+                    <img src="https://picsum.photos/id/1012/600/600" alt="回忆照片2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg group">
+                    <img src="https://picsum.photos/id/1013/600/600" alt="回忆照片3" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg group">
+                    <img src="https://picsum.photos/id/1014/600/600" alt="回忆照片4" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg group">
+                    <img src="https://picsum.photos/id/1015/600/600" alt="回忆照片5" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg group">
+                    <img src="https://picsum.photos/id/1016/600/600" alt="回忆照片6" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg group">
+                    <img src="https://picsum.photos/id/1018/600/600" alt="回忆照片7" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg group">
+                    <img src="https://picsum.photos/id/1019/600/600" alt="回忆照片8" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 爱心互动区 -->
+    <section class="py-16 bg-primary/10">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-love text-[clamp(1.8rem,4vw,2.5rem)] text-dark mb-8">
+                点击爱心，为他们的爱情送上祝福
+            </h2>
+            
+            <div class="flex justify-center">
+                <button id="love-button" class="text-6xl md:text-8xl text-primary hover:text-secondary transition-colors duration-300 transform hover:scale-110 active:scale-90">
+                    <i class="fa fa-heart-o heart-beat"></i>
+                </button>
+            </div>
+            
+            <p id="love-count" class="mt-6 text-gray-600">
+                已有 <span class="font-bold text-secondary">0</span> 人送上祝福
+            </p>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h3 class="font-love text-3xl mb-4 text-gold">珍定一生</h3>
+                <p class="text-white/70 mb-6">
+                    张珍珍 & 吴定奎的爱情纪念网站
+                </p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-white/70 hover:text-primary transition-colors">
+                        <i class="fa fa-camera text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-primary transition-colors">
+                        <i class="fa fa-heart text-xl"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-primary transition-colors">
+                        <i class="fa fa-book text-xl"></i>
+                    </a>
+                </div>
+                <p class="text-white/50 text-sm">
+                    爱是永恒的主题 &copy; 2023 珍定一生
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark/80', 'bg-blur', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-dark/80', 'bg-blur', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+        
+        // 移动端菜单
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuToggle.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    const icon = menuToggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // 爱心点击互动
+        const loveButton = document.getElementById('love-button');
+        const loveCount = document.getElementById('love-count').querySelector('span');
+        let count = 0;
+        let clicked = false;
+        
+        loveButton.addEventListener('click', () => {
+            if (!clicked) {
+                count++;
+                loveCount.textContent = count;
+                
+                // 改变爱心状态
+                const icon = loveButton.querySelector('i');
+                icon.classList.remove('fa-heart-o');
+                icon.classList.add('fa-heart');
+                loveButton.classList.add('text-secondary');
+                
+                // 添加动画效果
+                loveButton.classList.add('animate-pulse');
+                setTimeout(() => {
+                    loveButton.classList.remove('animate-pulse');
+                }, 1000);
+                
+                clicked = true;
+            }
+        });
+        
+        // 页面加载动画
+        window.addEventListener('load', () => {
+            document.body.classList.add('opacity-100');
+            document.body.classList.remove('opacity-0');
+        });
+    </script>
+</body>
+</html>
